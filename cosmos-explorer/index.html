@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>KOSMOS — Ensiklopedia Luar Angkasa</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;900&family=Raleway:wght@300;400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- STARFIELD BACKGROUND -->
+<canvas id="starfield"></canvas>
+
+<!-- NEBULA OVERLAY -->
+<div class="nebula-overlay"></div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-logo">
+    <span class="logo-icon">✦</span>
+    <span class="logo-text">KOSMOS</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-btn active" data-page="ensiklopedia">
+      <span class="nav-icon">🌌</span> Ensiklopedia
+    </button>
+    <button class="nav-btn" data-page="gacha">
+      <span class="nav-icon">✨</span> Buka Paket
+    </button>
+    <button class="nav-btn" data-page="koleksi">
+      <span class="nav-icon">📚</span> Koleksi
+      <span class="collection-badge" id="collectionBadge">0</span>
+    </button>
+  </div>
+  <div class="nav-coin coin-display">🪙 5</div>
+</nav>
+
+<!-- ===== PAGE: ENSIKLOPEDIA ===== -->
+<main id="page-ensiklopedia" class="page active">
+  <header class="hero">
+    <div class="hero-content">
+      <div class="hero-subtitle">✦ Jelajahi Semesta ✦</div>
+      <h1 class="hero-title">ENSIKLOPEDIA<br/><span class="hero-accent">LUAR ANGKASA</span></h1>
+      <p class="hero-desc">Temukan keajaiban bulan purnama, bintang-bintang raksasa, dan misteri alam semesta yang tak terbatas.</p>
+    </div>
+    <div class="hero-moon-display">
+      <div class="moon-glow"></div>
+      <div class="moon-sphere"></div>
+    </div>
+  </header>
+
+  <!-- FILTER TABS -->
+  <section class="filter-section">
+    <div class="filter-tabs">
+      <button class="filter-tab active" data-filter="semua">🌌 Semua</button>
+      <button class="filter-tab" data-filter="bulan">🌕 Bulan Purnama</button>
+      <button class="filter-tab" data-filter="bintang">⭐ Bintang</button>
+      <button class="filter-tab" data-filter="komet">☄️ Komet & Asteroid</button>
+      <button class="filter-tab" data-filter="galaksi">🌀 Galaksi</button>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section class="search-section">
+    <div class="search-wrap">
+      <span class="search-icon">🔭</span>
+      <input type="text" id="searchInput" placeholder="Cari benda langit..." class="search-input"/>
+    </div>
+  </section>
+
+  <!-- CARD GRID -->
+  <section class="ency-grid" id="encyGrid"></section>
+
+</main>
+
+<!-- MODAL (global - works from all pages) -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card" id="modalCard">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+<!-- ===== PAGE: GACHA ===== -->
+<main id="page-gacha" class="page">
+  <section class="gacha-section">
+    <div class="gacha-header">
+      <div class="gacha-subtitle">✦ Misi Eksplorasi ✦</div>
+      <h2 class="gacha-title">BUKA PAKET KARTU</h2>
+      <p class="gacha-desc">Setiap paket menyimpan kartu misterius tentang benda-benda langit. Kumpulkan semua!</p>
+    </div>
+
+    <div class="pack-area">
+      <div class="pack-display" id="packDisplay">
+        <div class="pack-wrap" id="packWrap">
+          <div class="pack-card" id="packCard">
+            <div class="pack-front">
+              <div class="pack-glow"></div>
+              <div class="pack-stars">
+                <span>✦</span><span>⋆</span><span>✦</span>
+                <span>⋆</span><span>✦</span>
+              </div>
+              <div class="pack-label">PAKET KOSMIK</div>
+              <div class="pack-icon">🎴</div>
+              <div class="pack-sublabel">Buka untuk mendapatkan kartu langka!</div>
+            </div>
+          </div>
+        </div>
+        <div class="pack-shimmer"></div>
+      </div>
+
+      <div class="pack-info">
+        <div class="rarity-chart">
+          <h4>Kemungkinan Rarity</h4>
+          <div class="rarity-row">
+            <span class="rarity-dot common"></span>
+            <span>Biasa (Common)</span>
+            <span class="rarity-pct">60%</span>
+          </div>
+          <div class="rarity-row">
+            <span class="rarity-dot rare"></span>
+            <span>Langka (Rare)</span>
+            <span class="rarity-pct">25%</span>
+          </div>
+          <div class="rarity-row">
+            <span class="rarity-dot epic"></span>
+            <span>Epik (Epic)</span>
+            <span class="rarity-pct">12.5%</span>
+          </div>
+          <div class="rarity-row">
+            <span class="rarity-dot legendary"></span>
+            <span>Legendaris</span>
+            <span class="rarity-pct">2.5%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gacha-actions">
+      <button class="gacha-btn" id="openOne">
+        <span>✦</span> Buka 1 Kartu <span class="cost-tag">🪙 1 Koin</span>
+      </button>
+      <button class="gacha-btn gacha-btn-multi" id="openFive">
+        <span>✦✦</span> Buka 5 Kartu <span class="bonus-tag">HEMAT!</span> <span class="cost-tag">🪙 4 Koin</span>
+      </button>
+    </div>
+    <p class="gacha-coin-hint">Dapatkan koin dengan membaca artikel di Ensiklopedia 📖 +1🪙 per artikel</p>
+
+    <div class="cards-reveal-area" id="cardsRevealArea"></div>
+    <div class="gacha-result-actions" id="gachaResultActions" style="display:none">
+      <button class="btn-keep" id="btnKeepAll">✓ Tutup</button>
+    </div>
+  </section>
+</main>
+
+<!-- ===== PAGE: KOLEKSI ===== -->
+<main id="page-koleksi" class="page">
+  <section class="collection-section">
+    <div class="collection-header">
+      <div class="coll-subtitle">✦ Galeri Pribadi ✦</div>
+      <h2 class="coll-title">KOLEKSI SAYA</h2>
+      <p class="coll-desc">Semua kartu yang telah kamu temukan dalam petualangan kosmikmu.</p>
+    </div>
+
+    <div class="coll-stats" id="collStats"></div>
+
+    <div class="coll-filter">
+      <button class="coll-filter-btn active" data-rarity="semua">Semua</button>
+      <button class="coll-filter-btn" data-rarity="common">Common</button>
+      <button class="coll-filter-btn" data-rarity="rare">Rare</button>
+      <button class="coll-filter-btn" data-rarity="epic">Epic</button>
+      <button class="coll-filter-btn" data-rarity="legendary">Legendary</button>
+    </div>
+
+    <div class="collection-grid" id="collectionGrid">
+      <div class="empty-collection">
+        <div class="empty-icon">🌌</div>
+        <p>Belum ada kartu. Pergi ke <strong>Buka Paket</strong> untuk mulai mengumpulkan!</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
